@@ -131,7 +131,7 @@ const fmt=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return d.getFul
 function toast(t){const e=$('#ts');if(!e)return;e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800)}
 function saveCap(){if(!LS)return;for(;;){try{localStorage.setItem('lsa-caps2',JSON.stringify(CAP));return}catch(e){if(CAP.length<=1){toast('저장 공간이 부족합니다');return}CAP.shift()}}}
 function navCap(){const a=document.querySelector('#nv a[href="#captures"]'),N=SBON?SRN:CAP.length;if(a)a.textContent=N?'캡처 ('+N+')':'캡처'}
-const SB_URL='',SB_KEY='',SBON=!!(SB_URL&&SB_KEY);let SRV=[],SRT=0,SRL=false,SRE=0,SRN=0,SADM='',LAST=0;
+const SB_URL='https://feidmwuqirainhxglnfq.supabase.co',SB_KEY='sb_publishable_JIWGh33J7lpEl263LHMggA_YtUHNatf',SBON=!!(SB_URL&&SB_KEY);let SRV=[],SRT=0,SRL=false,SRE=0,SRN=0,SADM='',LAST=0;
 const L=()=>SBON?SRV.filter(c=>cs(c.loc)):CAP;
 const SBH=()=>{const h={apikey:SB_KEY,'Content-Type':'application/json'};if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;return h};
 function thumb(src,cb){const im=new Image();im.onload=()=>{const w=360,c=document.createElement('canvas');c.width=w;c.height=Math.round(w*im.height/im.width);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.onerror=()=>cb(src);im.src=src}
