@@ -154,8 +154,8 @@ function kRGB(K){const k=K/100,r=k<=66?255:clp(329.7*Math.pow(k-60,-.1332)),g=k<
 const expl=()=>{setTimeout(()=>{if(!(INTRO&&!PK))ex(XI)});return'<div class="pg"><div id="xv"></div></div>'};
 try{if(/[?&]reset/.test(location.search)){Object.keys(localStorage).filter(k=>k.indexOf('lsa-')==0).forEach(k=>localStorage.removeItem(k));history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
 let VIS=[],UL=false,UKT=0,UT0=null,UKW=false,MUPREV=true,NPL=null,NPT=false,NPK=0,JUL=false,VT=0;
-try{VIS=[...new Set(JSON.parse(localStorage.getItem('lsa-vis3')||'[]').map(Number))].filter(n=>n>=1&&n<=7);UL=localStorage.getItem('lsa-ul3')=='1'}catch(e){}
-function visit(i){if(i>=1&&i<=7&&!VIS.includes(i)){VIS.push(i);try{localStorage.setItem('lsa-vis3',JSON.stringify(VIS))}catch(e){}}if(!UL&&VIS.length>=7){UL=true;toast('새로운 공간이 기록되었습니다.');try{localStorage.setItem('lsa-ul3','1')}catch(e){}}}
+
+function visit(i){if(i>=1&&i<=7&&!VIS.includes(i)){VIS.push(i)}if(!UL&&VIS.length>=7){UL=true;toast('새로운 공간이 기록되었습니다.')}}
 function uk(i){if(i==99&&!UKW){UKW=true;MUPREV=MUON;if(AA)AA.pause();const b=$('#mu');if(b)b.hidden=true}else if(i!=99&&UKW)ukLeave()}
 function ukLeave(){clearTimeout(UKT);clearTimeout(VT);closeNp();rsx();if(!UKW)return;UKW=false;const b=$('#mu');if(b&&AA)b.hidden=false;if(MUPREV&&MUON&&AA)AA.play().catch(()=>{})}
 const T2=n=>String(n).padStart(2,'0'),tf=d=>T2(d.getHours())+':'+T2(d.getMinutes())+':'+T2(d.getSeconds());
